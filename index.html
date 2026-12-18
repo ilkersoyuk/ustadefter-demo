@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
+<html lang="tr"><head>
   <base href="/ustadefter-demo/">
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="UstaDefter iş takibi ve atölye yönetimi deneme sürümü.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="UstaDefter iş takibi ve atölye yönetimi.">
   <meta name="theme-color" content="#15191f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,8 +13,32 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
   <title>UstaDefter</title>
-</head>
-<body style="background:#15191f;">
-  <script src="flutter_bootstrap.js" async></script>
-</body>
-</html>
+  <style>
+    @font-face{font-family:Inter;src:url("assets/assets/Inter_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+    @font-face{font-family:Inter;src:url("assets/assets/Inter_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+    html,body{margin:0;background:#15191f;color:#ede8de;font-family:Inter,system-ui,sans-serif}
+    #startup{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:9999;padding:24px}
+    #startup img{width:72px;height:72px;margin:auto;border-radius:18px}
+    h1{font-size:25px;margin:16px 0 12px}
+    #startup p{font-size:15px;color:#abb2ba}
+    .spinner{width:24px;height:24px;border:3px solid #3c4248;border-top-color:#eabf87;border-radius:50%;margin:10px auto;animation:spin 1s linear infinite}
+    @keyframes spin {to{transform:rotate(360deg)}}
+    button{background:#eabf87;color:#15191f;border:0;border-radius:8px;font-size:16px;padding:12px 24px;margin:auto}
+    [hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+  </style>
+</head><body>
+  <div id="startup" role="status" aria-live="polite">
+    <img src="icons/Icon-192.png" alt=""><h1>UstaDefter</h1>
+    <div class="spinner" id="spinner"></div>
+    <p id="status">Defteriniz açılıyor…</p>
+    <button id="retry" hidden onclick="location.reload()">Tekrar dene</button>
+  </div>
+  <script>
+    const startup=document.getElementById('startup');
+    function failed(){if(!startup.isConnected)return;document.getElementById('status').textContent='Açılış uzadı. Bağlantınızı kontrol edin veya tekrar deneyin.';document.getElementById('spinner').hidden=true;document.getElementById('retry').hidden=false;}
+    const timer=setTimeout(failed,30000);
+    window.addEventListener('flutter-first-frame',()=>{clearTimeout(timer);startup.remove();},{once:true});
+  </script>
+  <script src="flutter_bootstrap.js" async onerror="failed()"></script>
+</body></html>

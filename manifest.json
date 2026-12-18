@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#15191f",
   "theme_color": "#15191f",
-  "description": "İş, takvim ve finans yönetimi deneme sürümü.",
+  "description": "İş, müşteri, takvim ve finans yönetimi.",
   "orientation": "any",
   "icons": [
     {"src":"icons/Icon-192.png","sizes":"192x192","type":"image/png"},

@@ -1,0 +1,4 @@
+Roboto Regular, original distributed WOFF2 fallback font.
+Copyright 2011 Google Inc. All Rights Reserved.
+Licensed under the Apache License, Version 2.0.
+This font is used by the Flutter web engine as a fallback, not as the app's interface font.

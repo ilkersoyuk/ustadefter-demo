@@ -1,50 +1,53 @@
 'use strict';
-const MANIFEST = 'flutter-app-manifest';
-const TEMP = 'flutter-temp-cache';
-const CACHE_NAME = 'flutter-app-cache';
+const MANIFEST = 'flutter-app-manifest-' + self.registration.scope;
+const TEMP = 'flutter-temp-cache-' + self.registration.scope;
+const CACHE_NAME = 'flutter-app-cache-' + self.registration.scope;
 
-const RESOURCES = {"assets/AssetManifest.bin": "e810087c94e21e4c483c543672d6e4d4",
-"assets/AssetManifest.bin.json": "7e06ba300b5a7e902acc2b165f820c36",
-"assets/AssetManifest.json": "ae2996353eb8f94cd977bfd41c74d8ba",
-"assets/assets/bath.webp": "4417b47aa4559124bc0aa834659dfb12",
-"assets/assets/book.webp": "39e60c6af7571b15744b8bb56ce8ade1",
-"assets/assets/dm-sans-license.txt": "5d80d8b71643fc638d4b8b1f3ded7c6f",
-"assets/assets/DMSans_400Regular.ttf": "74f9bb7405caec741a24db735b2c5733",
-"assets/assets/DMSans_700Bold.ttf": "7a6c1a2c6196d4d0e617b57adb997b3b",
-"assets/assets/entry.webp": "5df06542aaca023125494a695614db42",
-"assets/assets/kitchen.webp": "7f26f7e0a404b98f0cd461dc59c49b21",
-"assets/assets/lora-license.txt": "804cefa2a9ec3f1ff5a9af3882c18fab",
-"assets/assets/Lora_400Regular.ttf": "7637dfac7457920e0367967d608ee3a8",
-"assets/assets/tv.webp": "b9f4ffe7ba92a38c27e290dcd06e4537",
+const RESOURCES = {"flutter_bootstrap.js": "523e1b8a863da89cb91e5f718de74e60",
+"icons/Icon-maskable-192.png": "f3b2ef70ed1cdf5af931b26774505a01",
+"icons/Icon-192.png": "f3b2ef70ed1cdf5af931b26774505a01",
+"icons/Icon-maskable-512.png": "053a98ba91474139445f3465727136fe",
+"icons/Icon-512.png": "053a98ba91474139445f3465727136fe",
+"manifest.json": "96a1d1850ecb7977d179114d5970052d",
+"assets/AssetManifest.json": "fcae213a885066f41c530e11b3a1248c",
+"assets/assets/Inter_700Bold.ttf": "6e237de4f1f413afa2fcc45c77ac343a",
+"assets/assets/Inter_400Regular.ttf": "51b6ad87261f18b6433ec52871ddfabc",
 "assets/assets/wardrobe.webp": "715d7bc96279430b5f29eea624256e59",
-"assets/FontManifest.json": "d482ac69ad54dde9398c9765ab14e922",
-"assets/fonts/MaterialIcons-Regular.otf": "36f8cda8c2d712b8e377533a0fbf6031",
-"assets/NOTICES": "d659d7e5cd598bed36ce61ae7c2618b5",
+"assets/assets/inter-license.txt": "5e95cb23ed621124015c5d23224ba2d3",
+"assets/assets/bath.webp": "4417b47aa4559124bc0aa834659dfb12",
+"assets/assets/entry.webp": "5df06542aaca023125494a695614db42",
+"assets/assets/book.webp": "39e60c6af7571b15744b8bb56ce8ade1",
+"assets/assets/tv.webp": "b9f4ffe7ba92a38c27e290dcd06e4537",
+"assets/assets/kitchen.webp": "7f26f7e0a404b98f0cd461dc59c49b21",
+"assets/FontManifest.json": "1be001962d90af6a0e552e9cbf98728a",
+"assets/AssetManifest.bin": "332a07487174de031d785641c4f3bbff",
+"assets/fonts/MaterialIcons-Regular.otf": "b3b4dae382bbcfcf6111e3a6242ab674",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
-"canvaskit/canvaskit.js": "140ccb7d34d0a55065fbd422b843add6",
+"assets/AssetManifest.bin.json": "52dda871092848597c7435c3a5d0294a",
+"assets/NOTICES": "096b6673ea5a4e598141834657579329",
+"main.dart.js": "881870799b4cc28d73116820d5eca783",
+"canvaskit/skwasm.js": "1ef3ea3a0fec4569e5d531da25f34095",
 "canvaskit/canvaskit.js.symbols": "58832fbed59e00d2190aa295c4d70360",
 "canvaskit/canvaskit.wasm": "07b9f5853202304d3b0749d9306573cc",
-"canvaskit/chromium/canvaskit.js": "5e27aae346eee469027c80af0751d53d",
+"canvaskit/canvaskit.js": "140ccb7d34d0a55065fbd422b843add6",
 "canvaskit/chromium/canvaskit.js.symbols": "193deaca1a1424049326d4a91ad1d88d",
 "canvaskit/chromium/canvaskit.wasm": "24c77e750a7fa6d474198905249ff506",
-"canvaskit/skwasm.js": "1ef3ea3a0fec4569e5d531da25f34095",
+"canvaskit/chromium/canvaskit.js": "5e27aae346eee469027c80af0751d53d",
 "canvaskit/skwasm.js.symbols": "0088242d10d7e7d6d2649d1fe1bda7c1",
 "canvaskit/skwasm.wasm": "264db41426307cfc7fa44b95a7772109",
-"canvaskit/skwasm_heavy.js": "413f5b2b2d9345f37de148e2544f584f",
-"canvaskit/skwasm_heavy.js.symbols": "3c01ec03b5de6d62c34e17014d1decd3",
 "canvaskit/skwasm_heavy.wasm": "8034ad26ba2485dab2fd49bdd786837b",
-"favicon.png": "6da02e2a46950ce60087d446e6d65130",
+"canvaskit/skwasm_heavy.js.symbols": "3c01ec03b5de6d62c34e17014d1decd3",
+"canvaskit/skwasm_heavy.js": "413f5b2b2d9345f37de148e2544f584f",
+"fonts/roboto/LICENSE.txt": "3b83ef96387f14655fc854ddc3c6bd57",
+"fonts/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2": "e507bd45228483ae2f864d36f26bb43e",
+"fonts/roboto/NOTICE.txt": "38285433d8d2ef247f9b3d291503dc35",
+"fonts/notosanssymbols/OFL.txt": "b3cff591e58ea52215f0ba0543548b18",
+"fonts/notosanssymbols/v43/rP2up3q65FkAtHfwd-eIS2brbDN6gxP34F9jRRCe4W3gfQ8gb_VFRkzrbQ.woff2": "c6a8512ca64752f75550e37c898e3560",
+"version.json": "f7e49281d80871c07be336997241c003",
+"index.html": "a265f2823e566864ad45faa670d705f4",
+"/": "a265f2823e566864ad45faa670d705f4",
 "flutter.js": "888483df48293866f9f41d3d9274a779",
-"flutter_bootstrap.js": "88d40750837eb29bf1d09eac6601e66b",
-"icons/Icon-192.png": "f3b2ef70ed1cdf5af931b26774505a01",
-"icons/Icon-512.png": "053a98ba91474139445f3465727136fe",
-"icons/Icon-maskable-192.png": "f3b2ef70ed1cdf5af931b26774505a01",
-"icons/Icon-maskable-512.png": "053a98ba91474139445f3465727136fe",
-"index.html": "108191b7fc9fd00d6fc8931a4d8ad914",
-"/": "108191b7fc9fd00d6fc8931a4d8ad914",
-"main.dart.js": "4d76907ad39795566a24a6b6c7856b05",
-"manifest.json": "2b7e3815446a4279aedb8e6a057c0b31",
-"version.json": "3db63be46c012697f5a17c31140a7a5f"};
+"favicon.png": "6da02e2a46950ce60087d446e6d65130"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
@@ -89,7 +92,7 @@ self.addEventListener("activate", function(event) {
         return;
       }
       var oldManifest = await manifest.json();
-      var origin = self.location.origin;
+      var origin = self.registration.scope.slice(0,-1);
       for (var request of await contentCache.keys()) {
         var key = request.url.substring(origin.length + 1);
         if (key == "") {
@@ -129,7 +132,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== 'GET') {
     return;
   }
-  var origin = self.location.origin;
+  var origin = self.registration.scope.slice(0,-1);
   var key = event.request.url.substring(origin.length + 1);
   // Redirect URLs to the index.html
   if (key.indexOf('?v=') != -1) {
@@ -176,7 +179,7 @@ self.addEventListener('message', (event) => {
 });
 // Download offline will check the RESOURCES for all files not in the cache
 // and populate them.
-async function downloadOffline() {
+async function downloadOffline() { var origin = self.registration.scope.slice(0,-1);
   var resources = [];
   var contentCache = await caches.open(CACHE_NAME);
   var currentContent = {};
@@ -189,7 +192,7 @@ async function downloadOffline() {
   }
   for (var resourceKey of Object.keys(RESOURCES)) {
     if (!currentContent[resourceKey]) {
-      resources.push(resourceKey);
+      resources.push(resourceKey === '/' ? 'index.html' : resourceKey);
     }
   }
   return contentCache.addAll(resources);
@@ -205,7 +208,7 @@ function onlineFirst(event) {
       });
     }).catch((error) => {
       return caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(event.request).then((response) => {
+        return cache.match(event.request).then(response => response || cache.match(new URL('index.html', self.registration.scope).href)).then((response) => {
           if (response != null) {
             return response;
           }
