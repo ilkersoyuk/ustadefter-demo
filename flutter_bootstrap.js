@@ -38,7 +38,7 @@ _flutter.buildConfig = {"engineRevision":"035316565ad77281a75305515e4682e6c4c6f7
 
 // Host the rendering engine and exercised fallback fonts next to the app.
 _flutter.loader.load({
-  serviceWorkerSettings: {serviceWorkerVersion: "2175017368"},
+  serviceWorkerSettings: {serviceWorkerVersion: "3434041057"},
   config: {
     canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href,
     fontFallbackBaseUrl: new URL('fonts/', document.baseURI).href
