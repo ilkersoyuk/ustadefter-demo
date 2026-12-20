@@ -1,12 +1,13 @@
 {
+  "lang": "tr",
   "name": "UstaDefter",
   "short_name": "UstaDefter",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#15191f",
-  "theme_color": "#15191f",
-  "description": "İş, müşteri, takvim ve finans yönetimi.",
+  "background_color": "#edf3f0",
+  "theme_color": "#edf3f0",
+  "description": "Ustalar için sade iş defteri.",
   "orientation": "any",
   "icons": [
     {"src":"icons/Icon-192.png","sizes":"192x192","type":"image/png"},
